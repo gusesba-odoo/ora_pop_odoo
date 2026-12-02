@@ -52,7 +52,9 @@ docker compose up -d
 
 O script gera senhas aleatórias e seleciona os arquivos Compose em `.env`. Recusa sobrescrever configuração existente. Não instala dependências nem inicia serviços. No Linux, restringe o diretório do projeto ao proprietário; o arquivo de configuração continua legível para o usuário do container. No Windows, mantenha a pasta em seu perfil de usuário.
 
-Acesse [o gerenciador local](http://localhost:8070/web/database/manager) e crie a base **`ora_pop`**, em português do Brasil, país Brasil e sem dados de demonstração. A senha mestra está em `admin_passwd` no arquivo local `config/odoo.local.conf`. Escolha o login e uma senha própria para o administrador do Odoo. A senha mestra, a senha do PostgreSQL e a senha de acesso ao Odoo são diferentes.
+Na primeira inicialização, o Odoo cria a base **`ora_pop`** automaticamente (`db_name` em `config/odoo.conf`), sem dados de demonstração e com português do Brasil. Acesse [o Odoo local](http://localhost:8070) com login `admin` e senha `admin`, troque a senha do administrador e, antes de instalar módulos, defina em Configurações → Empresas o nome e o país Brasil. A senha mestra está em `admin_passwd` no arquivo local `config/odoo.local.conf`. A senha mestra, a senha do PostgreSQL e a senha de acesso ao Odoo são diferentes.
+
+Se o seu `config/odoo.local.conf` foi gerado antes de `without_demo` e `load_language` entrarem em `config/odoo.conf`, acrescente essas duas linhas a ele antes de criar a base.
 
 ```powershell
 docker compose ps
@@ -81,7 +83,7 @@ Os comandos seguintes usam automaticamente o overlay de produção por meio de `
 
 ### Criação inicial de uma base de produção vazia
 
-Inicie temporariamente o gerenciador somente na interface local da VM, sem o proxy público:
+Inicie temporariamente o Odoo somente na interface local da VM, sem o proxy público. Na primeira inicialização ele cria a base `ora_pop`, sem demonstração, com o administrador `admin`/`admin`:
 
 ```bash
 docker compose up -d --wait db
@@ -94,7 +96,7 @@ No seu computador, abra um túnel SSH, substituindo `usuario@IP_DA_VM` e usando 
 ssh -L 8071:127.0.0.1:8070 usuario@IP_DA_VM
 ```
 
-Acesse [o gerenciador pelo túnel](http://localhost:8071/web/database/manager), use a senha mestra gerada **na VM** e crie `ora_pop`, sem demonstração, escolhendo a senha do administrador. Depois de criar a base, execute na VM:
+Acesse [o Odoo pelo túnel](http://localhost:8071), entre com `admin`/`admin` e troque imediatamente a senha do administrador. Depois disso, execute na VM:
 
 ```bash
 docker stop ora-pop-bootstrap
