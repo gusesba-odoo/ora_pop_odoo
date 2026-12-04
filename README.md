@@ -45,6 +45,7 @@ Banco e filestore ficam em volumes nomeados. Senhas ficam em `.env` e `config/od
 Pré-requisitos: Python 3.10+ e Docker Desktop com containers Linux e Docker Compose 2.20+ ativos. Execute na raiz do projeto:
 
 ```powershell
+git submodule update --init --depth 1
 python scripts/configure.py dev
 docker compose config --quiet
 docker compose up -d
@@ -152,7 +153,7 @@ docker compose up -d
 Para mudanças que exijam atualização de módulos, pare o Odoo e execute a atualização apenas dos módulos alterados com `docker compose run --rm odoo odoo -d ora_pop -u NOME_DO_MODULO --stop-after-init`, antes de subir o serviço novamente. Não use `-u all` como rotina. Para rollback após mudanças no banco, restaure o backup com o código e as imagens correspondentes em um destino vazio.
 
 - `custom-addons/`: módulos próprios, por dependência e herança.
-- `oca/`: repositórios compatíveis com `18.0`, fixados por revisão; consulte `oca/README.md`.
+- `oca/`: submódulos Git da série `18.0`, fixados por commit; consulte `oca/README.md`. Se o seu `config/odoo.local.conf` for anterior aos submódulos, copie para ele o `addons_path` de `config/odoo.conf`.
 
 Os addons são montados como somente leitura nos dois ambientes. Transfira seus fontes junto ao projeto; dependências Python/SO adicionais deverão ser incorporadas a uma imagem própria quando algum addon realmente exigir. Nenhum módulo de negócio, localização fiscal ou repositório OCA foi instalado por esta configuração.
 

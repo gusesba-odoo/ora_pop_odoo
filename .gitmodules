@@ -1,0 +1,45 @@
+[submodule "oca/stock-weighing"]
+	path = oca/stock-weighing
+	url = https://github.com/OCA/stock-weighing.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/l10n-brazil"]
+	path = oca/l10n-brazil
+	url = https://github.com/OCA/l10n-brazil.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/stock-logistics-warehouse"]
+	path = oca/stock-logistics-warehouse
+	url = https://github.com/OCA/stock-logistics-warehouse.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/stock-logistics-workflow"]
+	path = oca/stock-logistics-workflow
+	url = https://github.com/OCA/stock-logistics-workflow.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/stock-logistics-barcode"]
+	path = oca/stock-logistics-barcode
+	url = https://github.com/OCA/stock-logistics-barcode.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/manufacture"]
+	path = oca/manufacture
+	url = https://github.com/OCA/manufacture.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/product-attribute"]
+	path = oca/product-attribute
+	url = https://github.com/OCA/product-attribute.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/account-payment"]
+	path = oca/account-payment
+	url = https://github.com/OCA/account-payment.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/account-financial-tools"]
+	path = oca/account-financial-tools
+	url = https://github.com/OCA/account-financial-tools.git
+	branch = 18.0
+	shallow = true
