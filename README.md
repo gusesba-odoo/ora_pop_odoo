@@ -17,6 +17,7 @@ ora-pop-odoo/
 │   ├── configure.py         # Configuração local de dev/prod
 │   └── data.py              # Backup e restauração com filestore
 ├── .env.example
+├── CONTRIBUTING.md          # Fluxo de branches, PRs e releases
 ├── compose.yaml
 └── compose.prod.yaml
 ```
